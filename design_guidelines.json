@@ -1,0 +1,154 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "DebateOS",
+      "archetype": "The Control Room",
+      "vibe": "Cyberpunk Terminal x Modern Analytics",
+      "principles": [
+        "Density over Whitespace",
+        "Data as Art",
+        "Function is Beauty",
+        "Motion conveys State"
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "JetBrains Mono, monospace",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-3xl font-bold tracking-tight",
+        "h2": "text-xl font-semibold tracking-tight",
+        "h3": "text-lg font-medium",
+        "body": "text-sm leading-relaxed",
+        "mono_sm": "text-xs font-mono",
+        "mono_base": "text-sm font-mono"
+      }
+    },
+    "colors": {
+      "palette": {
+        "mode": "dark",
+        "background": {
+          "default": "#09090b",
+          "paper": "#0c0c0e",
+          "subtle": "#18181b"
+        },
+        "primary": {
+          "main": "#06b6d4",
+          "glow": "0 0 20px rgba(6, 182, 212, 0.5)"
+        },
+        "agents": {
+          "mistral": "#06b6d4", 
+          "phi3": "#f59e0b",
+          "llama3": "#8b5cf6"
+        },
+        "status": {
+          "active": "#10b981",
+          "idle": "#71717a",
+          "error": "#ef4444"
+        },
+        "text": {
+          "primary": "#f4f4f5",
+          "secondary": "#a1a1aa",
+          "muted": "#52525b"
+        }
+      },
+      "gradients": {
+        "subtle_glow": "radial-gradient(circle at center, rgba(6, 182, 212, 0.15) 0%, transparent 70%)",
+        "scanline": "linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2))"
+      }
+    },
+    "layout": {
+      "grid_system": "The Control Room Grid",
+      "spacing": {
+        "container_padding": "p-4 md:p-6",
+        "gap": "gap-4",
+        "internal_padding": "p-4"
+      },
+      "structure": {
+        "main_wrapper": "h-screen w-full bg-background text-foreground overflow-hidden flex flex-col font-sans",
+        "dashboard_grid": "flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden",
+        "sidebar_left": "md:col-span-3 flex flex-col gap-4 overflow-y-auto pr-2",
+        "center_stage": "md:col-span-6 flex flex-col gap-4 relative overflow-hidden rounded-xl border border-border/40 bg-black/20 backdrop-blur-sm",
+        "sidebar_right": "md:col-span-3 flex flex-col gap-4 overflow-y-auto pl-2"
+      }
+    },
+    "components": {
+      "AgentCard": {
+        "style": "relative overflow-hidden rounded-lg border border-border/50 bg-card/50 p-4 transition-all duration-300 hover:border-primary/50",
+        "active_state": "ring-1 ring-primary/50 shadow-[0_0_15px_rgba(6,182,212,0.15)] bg-accent/10",
+        "features": ["Status Indicator Dot", "Token Counter Badge", "Role Label"]
+      },
+      "DebateFeed": {
+        "style": "flex-1 overflow-y-auto p-4 space-y-4 font-mono text-sm scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent",
+        "message_bubble": "p-3 rounded-lg border border-border/40 bg-black/40 backdrop-blur-md max-w-[90%]"
+      },
+      "TerminalInput": {
+        "wrapper": "relative flex items-center gap-2 p-2 rounded-lg border border-border bg-black/50 focus-within:ring-1 focus-within:ring-primary",
+        "input": "flex-1 bg-transparent border-none focus:ring-0 text-sm font-mono placeholder:text-muted-foreground"
+      },
+      "MetricCard": {
+        "style": "p-3 rounded-md border border-border/30 bg-card/30 flex flex-col gap-1"
+      }
+    },
+    "visual_enhancers": {
+      "glassmorphism": "backdrop-blur-xl bg-black/40 border border-white/10",
+      "neon_borders": "border-l-2",
+      "textures": {
+        "background_image": "https://images.unsplash.com/photo-1767477665589-3e729f5909f8?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "overlay_opacity": "opacity-10"
+      }
+    },
+    "motion": {
+      "transitions": "transition-all duration-200 ease-out",
+      "animations": {
+        "pulse_slow": "animate-pulse",
+        "slide_in": "animate-in slide-in-from-bottom-2 fade-in duration-300"
+      }
+    }
+  },
+  "implementation_plan": {
+    "steps": [
+      "Setup global dark theme and CSS variables in index.css",
+      "Install 'lucide-react' and 'recharts' for icons and analytics",
+      "Create layout shell with the 3-column 'Control Room' grid",
+      "Build 'AgentCard' component with status variants",
+      "Build 'DebateFeed' component with auto-scroll and typing effect",
+      "Build 'AnalyticsPanel' using Recharts for token usage",
+      "Integrate 'tsparticles' or CSS background for the cyberpunk feel"
+    ],
+    "assets": {
+      "icons": "lucide-react",
+      "charts": "recharts",
+      "fonts": "Google Fonts: JetBrains Mono, Inter"
+    }
+  },
+  "image_urls": {
+    "background_texture": "https://images.unsplash.com/photo-1767477665589-3e729f5909f8?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "agent_avatar_mistral": "https://images.unsplash.com/photo-1623307019152-1ee797183f1d?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "agent_avatar_phi3": "https://images.unsplash.com/photo-1602731465517-820d34d5a9c3?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "agent_avatar_llama3": "https://images.unsplash.com/photo-1585427074397-a6fec413c00e?crop=entropy&cs=srgb&fm=jpg&q=85"
+  },
+  "instructions_to_main_agent": "You are building a high-performance 'Control Room' dashboard. Do not use standard white cards. Use dark, semi-transparent containers with subtle borders. The 'Debate Arena' is the focal point - make it look like a high-tech terminal log. Use the defined color mapping for agents (Mistral=Cyan, Phi3=Amber, Llama3=Purple) consistently across badges, borders, and chart lines. Ensure the layout is responsive but optimized for desktop monitoring.",
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
