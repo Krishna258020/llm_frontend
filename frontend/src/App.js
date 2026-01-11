@@ -101,13 +101,13 @@ function App() {
       const totalTokens = steps.reduce((sum, step) => sum + step.tokens, 0);
       const endTime = Date.now();
       
-      // Create finalResult outside callback to use in multiple places
+      // Calculate duration and create finalResult before state updates
       let finalResult;
+      let duration;
       
-      // Safe access to startTime with fallback
       setCurrentDebate(prev => {
         if (!prev) return prev;
-        const duration = ((endTime - prev.startTime) / 1000).toFixed(2);
+        duration = ((endTime - prev.startTime) / 1000).toFixed(2);
 
         finalResult = {
           answer: `Based on multi-agent analysis of "${userPrompt}", the validated consensus is: This solution has been vetted through solver-critic-refiner pipeline with ${steps.length} validation steps.`,
@@ -119,11 +119,22 @@ function App() {
         return { ...prev, result: finalResult, endTime };
       });
       
+      // Wait for state update to complete, then update other states
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      // Create finalResult again for use in history and metrics (since the callback version might not be accessible)
+      const finalResultForUpdates = {
+        answer: `Based on multi-agent analysis of "${userPrompt}", the validated consensus is: This solution has been vetted through solver-critic-refiner pipeline with ${steps.length} validation steps.`,
+        confidence: 0.94,
+        tokens: totalTokens,
+        duration: duration ? parseFloat(duration) : 3.5 // fallback duration
+      };
+      
       // Update history
       const debateEntry = {
         id: Date.now(),
         prompt: userPrompt,
-        result: finalResult,
+        result: finalResultForUpdates,
         steps: steps.length,
         timestamp: new Date().toISOString()
       };
@@ -132,7 +143,7 @@ function App() {
       // Update metrics
       setMetrics(prev => {
         const newTotal = prev.totalDebates + 1;
-        const newAvgTime = ((prev.avgTime * prev.totalDebates) + finalResult.duration) / newTotal;
+        const newAvgTime = ((prev.avgTime * prev.totalDebates) + finalResultForUpdates.duration) / newTotal;
         const newTokens = prev.totalTokens + totalTokens;
         return {
           totalDebates: newTotal,
