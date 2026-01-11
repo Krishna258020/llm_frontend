@@ -101,12 +101,15 @@ function App() {
       const totalTokens = steps.reduce((sum, step) => sum + step.tokens, 0);
       const endTime = Date.now();
       
+      // Create finalResult outside callback to use in multiple places
+      let finalResult;
+      
       // Safe access to startTime with fallback
       setCurrentDebate(prev => {
         if (!prev) return prev;
         const duration = ((endTime - prev.startTime) / 1000).toFixed(2);
 
-        const finalResult = {
+        finalResult = {
           answer: `Based on multi-agent analysis of "${userPrompt}", the validated consensus is: This solution has been vetted through solver-critic-refiner pipeline with ${steps.length} validation steps.`,
           confidence: 0.94,
           tokens: totalTokens,
