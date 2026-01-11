@@ -100,7 +100,11 @@ function App() {
       await new Promise(resolve => setTimeout(resolve, 500));
       const totalTokens = steps.reduce((sum, step) => sum + step.tokens, 0);
       const endTime = Date.now();
-      const duration = ((endTime - currentDebate.startTime) / 1000).toFixed(2);
+      
+      // Safe access to startTime with fallback
+      setCurrentDebate(prev => {
+        if (!prev) return prev;
+        const duration = ((endTime - prev.startTime) / 1000).toFixed(2);
 
       const finalResult = {
         answer: `Based on multi-agent analysis of "${userPrompt}", the validated consensus is: This solution has been vetted through solver-critic-refiner pipeline with ${steps.length} validation steps.`,
