@@ -106,14 +106,15 @@ function App() {
         if (!prev) return prev;
         const duration = ((endTime - prev.startTime) / 1000).toFixed(2);
 
-      const finalResult = {
-        answer: `Based on multi-agent analysis of "${userPrompt}", the validated consensus is: This solution has been vetted through solver-critic-refiner pipeline with ${steps.length} validation steps.`,
-        confidence: 0.94,
-        tokens: totalTokens,
-        duration: parseFloat(duration)
-      };
+        const finalResult = {
+          answer: `Based on multi-agent analysis of "${userPrompt}", the validated consensus is: This solution has been vetted through solver-critic-refiner pipeline with ${steps.length} validation steps.`,
+          confidence: 0.94,
+          tokens: totalTokens,
+          duration: parseFloat(duration)
+        };
 
-      setCurrentDebate(prev => ({ ...prev, result: finalResult, endTime }));
+        return { ...prev, result: finalResult, endTime };
+      });
       
       // Update history
       const debateEntry = {
